@@ -1,29 +1,80 @@
-/* =========================
-   General Page Styling
-========================= */
+/* ---------- General ---------- */
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #0d1b2a;
-    color: white;
-    margin: 0;
-    padding: 0;
+* {
+    box-sizing: border-box;
 }
 
-/* =========================
-   ID Selector
-========================= */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0d1b2a;
+    color: white;
+}
+
+/* ---------- Header ---------- */
 
 #top-header {
-    background-color: #1b263b;
+    background: #1b263b;
     text-align: center;
     padding: 25px;
     border-bottom: 5px solid #00b4d8;
 }
 
-/* =========================
-   Type Selectors
-========================= */
+.subtitle {
+    color: #90e0ef;
+}
+
+/* ---------- Navigation ---------- */
+
+nav {
+    background: #0077b6;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #90e0ef;
+}
+
+/* ---------- FLEXBOX LAYOUT ---------- */
+
+.content-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+    padding: 20px;
+}
+
+/* Three-column cards */
+
+section {
+    flex: 1 1 300px;
+
+    background: #1b263b;
+    border: 2px solid #00b4d8;
+    border-radius: 10px;
+
+    padding: 20px;
+}
 
 h2 {
     color: #00b4d8;
@@ -33,82 +84,82 @@ p {
     line-height: 1.6;
 }
 
-section {
-    background-color: #1b263b;
-    margin: 25px;
-    padding: 20px;
-    border: 2px solid #00b4d8;
-    border-radius: 10px;
+ul,
+ol {
+    padding-left: 20px;
 }
 
-/* =========================
-   Navigation
-========================= */
-
-nav {
-    background-color: #0077b6;
-    padding: 15px;
+li {
+    margin-bottom: 10px;
 }
 
-nav ul {
-    list-style: none;
-    text-align: center;
-    padding: 0;
-}
-
-nav li {
-    display: inline;
-    margin: 0 15px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #90e0ef;
-}
-
-/* =========================
-   Class Selectors
-========================= */
-
-.subtitle {
-    color: #90e0ef;
-    font-style: italic;
-}
+/* ---------- Image ---------- */
 
 .cyber-image {
+    width: 100%;
+    max-width: 400px;
     display: block;
+
     margin: 20px auto;
-    padding: 8px;
+
     border: 4px solid #00b4d8;
     border-radius: 10px;
 }
 
-/* =========================
-   Lists
-========================= */
-
-ul,
-ol {
-    padding-left: 30px;
-}
-
-li {
-    margin-bottom: 8px;
-}
-
-/* =========================
-   Footer
-========================= */
+/* ---------- Footer ---------- */
 
 footer {
     text-align: center;
-    background-color: #1b263b;
-    padding: 20px;
-    margin-top: 20px;
+    background: #1b263b;
     border-top: 5px solid #00b4d8;
+    padding: 20px;
+}
+
+/* ===========================
+   MEDIA QUERIES
+=========================== */
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .content-grid {
+        flex-direction: column;
+    }
+
+    section {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 320px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    #top-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .content-grid {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .cyber-image {
+        width: 100%;
+        height: auto;
+    }
 }
